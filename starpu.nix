@@ -127,9 +127,8 @@ stdenv.mkDerivation (f: {
     ;
 
 
-      # No need to add flags for CUDA, it should be detected by ./configure
 
-    patchPhase = ''
+    postPatch = ''
         # Patch shebangs recursively because a lot of scripts are used
         shopt -s globstar
         patchShebangs --build **/*.in
